@@ -4,6 +4,19 @@ Computer-vision code for the full-frame area-of-interest (AOI) pipeline used in 
 
 The repository is code only. It does not include participant video, gaze tables, annotation images, or trained weights.
 
+## Project context and contributions
+
+This code supports a collaborative pedestrian day–night crossing study with Arman Hosseini at the University of Virginia. This repository contains the visual-context component, not the complete study or participant dataset.
+
+**Visual-context pipeline lead: [Amir Farzin Nikkhah](https://github.com/farzinnikkhah).** My contributions include:
+
+- Full-frame AOI detection using Grounding DINO.
+- Human-annotation validation and detector fine-tuning.
+- Moving-versus-parked vehicle classification using image position and short video tracks.
+- Integration of detection outputs with Tobii gaze timelines and study tables.
+
+This statement concerns the visual-context software, not sole authorship of the broader study or its data. Grounding DINO and other dependencies remain credited to their original authors. Participant video, gaze records, annotation images, and trained weights are not distributed here.
+
 ## What each part does
 
 - `extract_full_frames_local.ipynb` turns each participant's Tobii scene video into frames, aligns every frame to the nearest gaze-table row, and renames the frames so the Tobii timestamp is in the filename. It runs on the machine that holds the videos and needs OpenCV. Its output folder is the `AOI_full_frame_output` tree that every later script reads.
